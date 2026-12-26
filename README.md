@@ -44,7 +44,9 @@ Over the years my work has moved from writing the code to helping a team build a
 
 ## Portfolio project
 
-The [MedTech Platform](./MEDTECH_PLATFORM_PORTFOLIO.md) is my learning project: a sepsis early-warning system across seven repositories, from a Yocto device image to a cloud service, built on synthetic data (not a clinical device) to show the experience above in practice. I write the task specs and review the work, coding agents do much of the implementation, and CI decides what merges.
+The [MedTech Platform](./MEDTECH_PLATFORM_PORTFOLIO.md) is my learning project: a sepsis early-warning system across seven repositories, from a Yocto device image to a cloud service, to show the experience above in practice. All vitals in the running system are synthetic, and the sepsis model is trained offline on [public, de-identified patient records](https://github.com/chaithubk/medtech-edge-analytics/blob/main/docs/real-patient-evaluation.md). It is not a clinical device.
+
+I am the only developer. AI drafts much of the code from my task specs. I review it, change it where needed, approve it and merge it once the CI checks pass.
 
 
 ## Get in touch

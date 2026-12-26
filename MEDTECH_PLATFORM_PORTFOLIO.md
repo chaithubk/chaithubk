@@ -1,12 +1,12 @@
 # MedTech Platform
 
-> A sepsis early-warning reference platform, from Yocto device image to cloud, built to practise regulated delivery in the open. Synthetic data only, not a clinical device.
+> A sepsis early-warning reference platform, from Yocto device image to cloud, built to practise regulated delivery in the open. All vitals in the running system are synthetic. The sepsis model is trained offline on [public, de-identified patient records](https://github.com/chaithubk/medtech-edge-analytics/blob/main/docs/real-patient-evaluation.md). Not a clinical device.
 
 ## Purpose
 
-The MedTech Platform is a working reference for how I think a regulated embedded product should be put together and delivered, from the device image up to the cloud. The product itself is a sepsis early-warning system. It reads synthetic vital signs, estimates risk on the device, and shows the result on a bedside dashboard and in a cloud service. It uses synthetic data only and is not a clinical device.
+The MedTech Platform is a working reference for how I think a regulated embedded product should be put together and delivered, from the device image up to the cloud. The product itself is a sepsis early-warning system. It reads synthetic vital signs, estimates risk on the device, and shows the result on a bedside dashboard and in a cloud service. No real patient's data is in the running system. Real, de-identified records are used only offline, to train and evaluate the model. It is not a clinical device.
 
-I use it to test, on something small enough to finish, the things I care about on real programmes: clear interfaces between components, quality checks that run automatically, compliance evidence produced by the build, and a delivery process that a team could pick up. I write the task specs and review the results. Coding agents do much of the implementation, and every change goes through a pull request that records the problem, the change and the evidence.
+I use it to test, on something small enough to finish, the things I care about on real programmes: clear interfaces between components, quality checks that run automatically, compliance evidence produced by the build, and a delivery process that a team could pick up. I am the only developer. AI drafts much of the code from my task specs, and I review it, change it where needed and approve it. There is no second reviewer. Every change goes through a pull request that records the problem, the change and the evidence.
 
 ## How it is modelled
 
@@ -75,8 +75,12 @@ A change is done when the points below hold. Where the platform does not enforce
 **Release and compliance evidence**
 - The build produces an SPDX SBOM, and fails if the SBOM is empty.
 - The PR records the problem, the change and the evidence.
-- Checks must pass before merge. Making them required on `main` is **still open**.
+- The CI status check must pass before a change can merge to `main` in all seven repositories. No approval from a second person is required, because I work alone.
 
 ## How it fits my experience
 
 My background is patient monitoring, from bedside and MRI monitors to next-generation platforms and device-to-cloud data pipelines, with Embedded Linux and Yocto, IEC 62304 and SBOM work along the way. This platform is where I apply that background to the whole path from device to cloud, in the open and on a scale where I can finish it. It also lets me practise the part of the work that has grown in my role: setting the standards a team works to, deciding where the boundaries sit, and making sure the evidence regulators and customers need comes out of the process by default.
+
+## Data credit
+
+Contains information from [Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019](https://physionet.org/content/challenge-2019/1.0.0/), which is made available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/). The dataset trains and evaluates the sepsis model. Its authors do not endorse this project. Terms and full references: [evaluation on real, de-identified patients](https://github.com/chaithubk/medtech-edge-analytics/blob/main/docs/real-patient-evaluation.md#data-terms-and-credit).
